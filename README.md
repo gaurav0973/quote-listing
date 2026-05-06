@@ -1,16 +1,84 @@
-# React + Vite
+# Quote Listing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React app that fetches public quotes from an API and displays them in a responsive card gallery.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 8
+- Tailwind CSS 4
+- Axios
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Fetches quotes from a public API on initial page load
+- Displays a full-screen loading state while data is being fetched
+- Shows quotes in a responsive grid (1/2/3 column layout by screen size)
+- Renders quote details:
+  - content
+  - author
+  - length
+  - date added
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+quote listing/
+|-- public/
+|-- services/
+|   `-- api.js
+|-- src/
+|   |-- App.jsx
+|   |-- index.css
+|   `-- main.jsx
+|-- eslint.config.js
+|-- index.html
+|-- package.json
+`-- vite.config.js
+```
+
+## Getting Started
+
+### 1. Prerequisites
+
+- Node.js 18+ (recommended)
+- npm (comes with Node.js)
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Start Development Server
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+## Available Scripts
+
+- `npm run dev`: Start Vite dev server
+- `npm run build`: Build the app for production
+- `npm run preview`: Preview the production build locally
+- `npm run lint`: Run ESLint
+
+## API Details
+
+Axios instance is configured in `services/api.js` with:
+
+- Base URL: `https://api.freeapi.app/api/v1/public`
+- Endpoint used in app: `/quotes`
+
+The app currently reads quote data from `data.data.data` in the API response.
+
+## Notes
+
+- If the API is unavailable, the app logs the error to the browser console.
+- Tailwind CSS is imported in `src/index.css` using:
+
+```css
+@import "tailwindcss";
+```
